@@ -16,7 +16,7 @@ END
 
 sudo yum install elasticsearch -y 
 ```
-Sửa file: /etc/elasticsearch/elasticsearch.yml
+Sửa file: /etc/elasticsearch/elasticsearch.yml, chú ý thay 10.0.0.140 bằng IP của server cài elasticsearch
 ```
 sed -i 's/#network.host: 192.168.0.1/network.host: 10.0.0.140/g' /etc/elasticsearch/elasticsearch.yml
 sed -i 's/#cluster.name: my-application/cluster.name: NukeViet/g' /etc/elasticsearch/elasticsearch.yml  
@@ -38,6 +38,8 @@ firewall-cmd --permanent --zone=elasticsearch --add-port=9200/tcp
 firewall-cmd --permanent --zone=elasticsearch --add-source=10.0.0.99
 firewall-cmd --reload
 ```
+Chú ý thay 10.0.0.99 IP của máy truy cập
+
 # **Sử dụng Elaticsearch với PHP**
 - Ở đây mình sử dụng Elaticsearch với NukeViet 4 để thay thế cho MySQL không đáp ứng được
 - Thư viện được sử dụng từ chính Elatic cung cấp luôn nhé, thư viện để kết nối được phát triển cho nhiều ngôn ngữ lắm: PHP, Javascrip, C#, Python, Java... ([https://www.elastic.co/guide/en/elasticsearch/client/index.html](https://www.elastic.co/guide/en/elasticsearch/client/index.html))

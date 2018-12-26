@@ -61,12 +61,6 @@ $client = Elasticsearch\ClientBuilder::create()
 ```
 - Trong đó thì `["localhost:9200"]` là địa chỉ và port của thằng Elaticseach đang chạy.
 
-# **Snapshot và Restore dữ liệu trên Elasticsearch**
-- Snapshot tạo từ phiên bản 5.x có thể phục hồi trong phiên bản 6.x.
-- Snapshot tạo từ phiên bản 2.x có thể phục hồi trong phiên bản 5.x.
-- Snapshot tạo từ phiên bản 1.x có thể phục hồi trong phiên bản 2.x.
-> Các snapshot không tương thích với các phiên bản thì không thể phục hồi, hãy lưu ý điều này khi update các version mới cho `elasticsearch`. Snapshot chỉ là những bức ảnh chụp nhanh dùng để lưu trữ dữ liệu chứ không phải toàn bộ dữ liệu tại thời điểm đó. Khi restore data nếu snapshot bị hỏng thì chúng ta đang phải gặp một vấn đề cực kì khó khăn.
-
 # **Thêm, xóa, sửa dữ liệu trên Elaticsearch trong PHP**
 
 **Tạo index mới cho document (Tạo database)**

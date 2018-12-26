@@ -1,8 +1,48 @@
 # **Cài đặt elasticsearch.**
-- Cài đặt thì vô trang chủ mà tải [https://www.elastic.co/downloads/elasticsearch](https://www.elastic.co/downloads/elasticsearch) Hoặc: https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html
-- Sau khi tải xong thì khởi động Elaticsearch lên (chạy sao thì link trên chổ download có hướng dẫn đó).
+- Tham khảo tại: https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html
+- Elasticsearch requires Java 8 or later
+
+```
+sudo yum install java-1.8.0-openjdk
+rpm --import https://artifacts.elastic.co/GPG-KEY-elasticsearch
+cat > "/etc/yum.repos.d/elasticsearch.repo" <<END
+[elasticsearch-6.x]
+name=Elasticsearch repository for 6.x packages
+baseurl=https://artifacts.elastic.co/packages/6.x/yum
+gpgcheck=1
+gpgkey=https://artifacts.elastic.co/GPG-KEY-elasticsearch
+enabled=1
+autorefresh=1
+type=rpm-md
+END
+
+sudo yum install elasticsearch -y 
+```
+Sửa file: /etc/elasticsearch/elasticsearch.yml
+```
+sed -i 's/#network.host: 192.168.0.1/network.host: 10.0.0.140/g' /etc/elasticsearch/elasticsearch.yml
+sed -i 's/#cluster.name: my-application/cluster.name: NukeViet/g' /etc/elasticsearch/elasticsearch.yml  
+sed -i 's/#node.name: node-1/node.name: node-1/g' /etc/elasticsearch/elasticsearch.yml 
+```
+
+Running
+```
+sudo service elasticsearch start
+sudo systemctl enable elasticsearch 
+```
+To test that the Elasticsearch daemon is up and running, try sending an HTTP GET request on port 9200.
+```
+curl http://10.0.0.140:9200
+```
+Nếu test báo lỗi: Failed connect to 10.0.0.140:9200; Connection refused thì cần mởi firewall
+```
+firewall-cmd --permanent --new-zone=elasticsearch
+firewall-cmd --permanent --zone=elasticsearch --add-port=9200/tcp
+firewall-cmd --permanent --zone=elasticsearch --add-source=10.0.0.99
+firewall-cmd --reload
+```
 # **Sử dụng Elaticsearch với PHP**
-- Ở đây mình sử dụng Elaticsearch với framwork Laravel 5.6
+- Ở đây mình sử dụng Elaticsearch với NukeViet 4 để thay thế cho MySQL không đáp ứng được
 - Thư viện được sử dụng từ chính Elatic cung cấp luôn nhé, thư viện để kết nối được phát triển cho nhiều ngôn ngữ lắm: PHP, Javascrip, C#, Python, Java... ([https://www.elastic.co/guide/en/elasticsearch/client/index.html](https://www.elastic.co/guide/en/elasticsearch/client/index.html))
 
 **Cài đặt Elaticsearch cho PHP thông qua composer**
@@ -12,7 +52,6 @@
         "elasticsearch/elasticsearch": "~6.0"
     }
 ```
-
 **Cấu hình kết nối**
 - Cấu hình kết nối với Elaticsearch [https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_configuration.html](https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_configuration.html)
 ```php

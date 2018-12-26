@@ -42,6 +42,13 @@ firewall-cmd --reload
 ```
 Chú ý thay 10.0.0.99 IP của máy truy cập
 
+# **Các phần mềm hỗ trợ TEST và truy vấn ElasticSearch**
+1. Sử dụng addon Chrome, Firefox ElasticSearch Head
+2. Sử dụng Plugin ElasticSearch Head cho Elasticsearch 2.x
+3. Sử dụng CURL
+4. Các phần mềm để Test Web Api REST clients
+
+
 # **Sử dụng Elaticsearch với PHP**
 - Ở đây mình sử dụng Elaticsearch với NukeViet 4 để thay thế cho MySQL không đáp ứng được
 - Thư viện được sử dụng từ chính Elatic cung cấp luôn nhé, thư viện để kết nối được phát triển cho nhiều ngôn ngữ lắm: PHP, Javascrip, C#, Python, Java... ([https://www.elastic.co/guide/en/elasticsearch/client/index.html](https://www.elastic.co/guide/en/elasticsearch/client/index.html))

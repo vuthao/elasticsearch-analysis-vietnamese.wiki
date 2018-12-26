@@ -54,12 +54,22 @@ Chú ý thay 10.0.0.99 IP của máy truy cập
 - Thư viện được sử dụng từ chính Elatic cung cấp luôn nhé, thư viện để kết nối được phát triển cho nhiều ngôn ngữ lắm: PHP, Javascrip, C#, Python, Java... ([https://www.elastic.co/guide/en/elasticsearch/client/index.html](https://www.elastic.co/guide/en/elasticsearch/client/index.html))
 
 **Cài đặt Elaticsearch cho PHP thông qua composer**
-- Chèn câu này vô file `composer.json` sau đó chạy câu lệnh `composer update` để cài đặt thư viện ([https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_installation_2.html](https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_installation_2.html)). 
+Cách 1: Sử dụng composer để cài đặt thư viện
+```
+composer require elasticsearch/elasticsearch
+#Hoặc composer require elasticsearch/elasticsearch:v6.0
+```
+Để xóa dùng lệnh 
+```
+composer remove elasticsearch/elasticsearch
+```
+Cách 2: Chèn câu này vô file `composer.json` sau đó chạy câu lệnh `composer update` để cài đặt thư viện ([https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_installation_2.html](https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_installation_2.html)). 
 ```
 "require": {
         "elasticsearch/elasticsearch": "~6.0"
     }
 ```
+
 **Cấu hình kết nối**
 - Cấu hình kết nối với Elaticsearch [https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_configuration.html](https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_configuration.html)
 ```php

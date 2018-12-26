@@ -22,6 +22,8 @@ sed -i 's/#network.host: 192.168.0.1/network.host: 10.0.0.140/g' /etc/elasticsea
 sed -i 's/#cluster.name: my-application/cluster.name: NukeViet/g' /etc/elasticsearch/elasticsearch.yml  
 sed -i 's/#node.name: node-1/node.name: node-1/g' /etc/elasticsearch/elasticsearch.yml 
 ```
+Các cấu hình khác tham khảo tại: https://github.com/vuthao/elasticsearch-analysis-vietnamese/wiki/file/elasticsearchcentos7.pdf
+
 Running
 ```
 sudo service elasticsearch start

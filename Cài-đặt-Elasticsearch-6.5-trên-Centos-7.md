@@ -1,5 +1,5 @@
 # **Cài đặt elasticsearch.**
-- Cài đặt thì vô trang chủ mà tải [https://www.elastic.co/downloads/elasticsearch](https://www.elastic.co/downloads/elasticsearch)
+- Cài đặt thì vô trang chủ mà tải [https://www.elastic.co/downloads/elasticsearch](https://www.elastic.co/downloads/elasticsearch) Hoặc: https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html
 - Sau khi tải xong thì khởi động Elaticsearch lên (chạy sao thì link trên chổ download có hướng dẫn đó).
 # **Sử dụng Elaticsearch với PHP**
 - Ở đây mình sử dụng Elaticsearch với framwork Laravel 5.6

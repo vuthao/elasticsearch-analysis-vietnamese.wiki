@@ -1,7 +1,5 @@
 # **Cài đặt elasticsearch.**
-- Tham khảo tại: https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html
-- Elasticsearch requires Java 8 or later
-
+Tham khảo tại: https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html
 ```
 sudo yum install java-1.8.0-openjdk
 rpm --import https://artifacts.elastic.co/GPG-KEY-elasticsearch
@@ -24,7 +22,6 @@ sed -i 's/#network.host: 192.168.0.1/network.host: 10.0.0.140/g' /etc/elasticsea
 sed -i 's/#cluster.name: my-application/cluster.name: NukeViet/g' /etc/elasticsearch/elasticsearch.yml  
 sed -i 's/#node.name: node-1/node.name: node-1/g' /etc/elasticsearch/elasticsearch.yml 
 ```
-
 Running
 ```
 sudo service elasticsearch start
